@@ -1,0 +1,7 @@
+{
+  "name": "demo-shop-frontend",
+  "private": true,
+  "version": "0.0.0-synthetic",
+  "scripts": { "build": "vite build", "test": "vitest run" },
+  "devDependencies": { "vite": "^5.4.0", "vitest": "^2.1.0" }
+}
