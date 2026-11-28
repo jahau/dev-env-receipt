@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/jahau/dev-env-receipt/blob/main/schemas/snapshot-v1.schema.json",
+  "title": "dev-env-receipt snapshot",
+  "description": "Snapshot schema 1.x. Minor versions only add optional properties; readers ignore unknown properties. A breaking change gets snapshot-v2.schema.json.",
+  "type": "object",
+  "required": ["schema_version", "tool", "platform", "runtime", "probes", "project_files", "privacy"],
+  "properties": {
+    "schema_version": { "type": "string", "pattern": "^1\\.[0-9]{1,4}$" },
+    "tool": {
+      "type": "object",
+      "required": ["name", "version"],
+      "properties": {
+        "name": { "const": "dev-env-receipt" },
+        "version": { "type": "string" }
+      }
+    },
+    "label": { "type": ["string", "null"], "maxLength": 64 },
+    "platform": {
+      "type": "object",
+      "required": ["os_family", "os_name", "os_version", "arch"],
+      "properties": {
+        "os_family": { "enum": ["linux", "macos", "windows", "other"] },
+        "os_name": { "type": "string", "maxLength": 128 },
+        "os_version": { "type": "string", "maxLength": 128 },
+        "arch": { "type": "string", "maxLength": 128 }
+      }
+    },
+    "runtime": {
+      "type": "object",
+      "required": ["java_version", "java_vendor", "java_home"],
+      "properties": {
+        "java_version": { "type": "string", "maxLength": 128 },
+        "java_vendor": { "type": "string", "maxLength": 128 },
+        "java_home": { "type": ["string", "null"], "description": "null unless --include-paths was given" }
+      }
+    },
+    "probes": {
+      "type": "array",
+      "maxItems": 500,
+      "items": {
+        "type": "object",
+        "required": ["id", "status", "version", "executable", "detail"],
+        "properties": {
+          "id": { "type": "string" },
+          "status": { "enum": ["found", "not-found", "timeout", "error", "unparsed"] },
+          "version": { "type": ["string", "null"], "pattern": "^[0-9][0-9A-Za-z.+_-]{0,63}$" },
+          "executable": { "type": ["string", "null"], "description": "null unless --include-paths was given" },
+          "detail": { "type": ["string", "null"] }
+        }
+      }
+    },
+    "project_files": {
+      "type": "object",
+      "required": ["root", "files"],
+      "properties": {
+        "root": { "type": ["string", "null"], "description": "null unless --include-paths was given" },
+        "files": {
+          "type": "array",
+          "maxItems": 10000,
+          "items": {
+            "type": "object",
+            "required": ["path", "status", "bytes", "sha256", "sha256_lf", "reason"],
+            "properties": {
+              "path": { "type": "string", "description": "Relative to the project, '/'-separated." },
+              "status": { "enum": ["present", "missing", "skipped"] },
+              "bytes": { "type": ["integer", "null"], "minimum": 0 },
+              "sha256": { "type": ["string", "null"], "pattern": "^[0-9a-f]{64}$" },
+              "sha256_lf": { "type": ["string", "null"], "pattern": "^[0-9a-f]{64}$", "description": "Hash after converting CRLF to LF." },
+              "reason": { "type": ["string", "null"], "description": "For skipped files: symlink, not-a-file, too-large or unreadable." }
+            }
+          }
+        }
+      }
+    },
+    "privacy": {
+      "type": "object",
+      "required": ["paths_redacted", "environment_values", "probe_output"],
+      "properties": {
+        "paths_redacted": { "type": "boolean" },
+        "environment_values": { "const": "never-captured" },
+        "probe_output": { "const": "version-only" }
+      }
+    }
+  }
+}

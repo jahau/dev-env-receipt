@@ -1,0 +1,182 @@
+{
+  "schema_version": "1.0",
+  "tool": {
+    "name": "dev-env-receipt",
+    "version": "0.1.0"
+  },
+  "label": "machine-b",
+  "platform": {
+    "os_family": "macos",
+    "os_name": "Mac OS X",
+    "os_version": "15.1",
+    "arch": "aarch64"
+  },
+  "runtime": {
+    "java_version": "21.0.6",
+    "java_vendor": "Azul Systems, Inc.",
+    "java_home": null
+  },
+  "probes": [
+    {
+      "id": "cargo",
+      "status": "not-found",
+      "version": null,
+      "executable": null,
+      "detail": null
+    },
+    {
+      "id": "docker",
+      "status": "found",
+      "version": "27.3.1",
+      "executable": null,
+      "detail": null
+    },
+    {
+      "id": "dotnet",
+      "status": "not-found",
+      "version": null,
+      "executable": null,
+      "detail": null
+    },
+    {
+      "id": "git",
+      "status": "found",
+      "version": "2.47.1",
+      "executable": null,
+      "detail": null
+    },
+    {
+      "id": "go",
+      "status": "found",
+      "version": "1.23.4",
+      "executable": null,
+      "detail": null
+    },
+    {
+      "id": "gradle",
+      "status": "found",
+      "version": "9.9.3",
+      "executable": null,
+      "detail": null
+    },
+    {
+      "id": "java",
+      "status": "found",
+      "version": "21.0.6",
+      "executable": null,
+      "detail": null
+    },
+    {
+      "id": "javac",
+      "status": "found",
+      "version": "21.0.6",
+      "executable": null,
+      "detail": null
+    },
+    {
+      "id": "kotlinc",
+      "status": "not-found",
+      "version": null,
+      "executable": null,
+      "detail": null
+    },
+    {
+      "id": "mvn",
+      "status": "not-found",
+      "version": null,
+      "executable": null,
+      "detail": null
+    },
+    {
+      "id": "node",
+      "status": "found",
+      "version": "22.3.0",
+      "executable": null,
+      "detail": null
+    },
+    {
+      "id": "npm",
+      "status": "found",
+      "version": "10.8.1",
+      "executable": null,
+      "detail": null
+    },
+    {
+      "id": "php",
+      "status": "not-found",
+      "version": null,
+      "executable": null,
+      "detail": null
+    },
+    {
+      "id": "python",
+      "status": "not-found",
+      "version": null,
+      "executable": null,
+      "detail": null
+    },
+    {
+      "id": "python3",
+      "status": "found",
+      "version": "3.13.0",
+      "executable": null,
+      "detail": null
+    },
+    {
+      "id": "ruby",
+      "status": "not-found",
+      "version": null,
+      "executable": null,
+      "detail": null
+    },
+    {
+      "id": "rustc",
+      "status": "not-found",
+      "version": null,
+      "executable": null,
+      "detail": null
+    }
+  ],
+  "project_files": {
+    "root": null,
+    "files": [
+      {
+        "path": ".nvmrc",
+        "status": "present",
+        "bytes": 7,
+        "sha256": "8533c663634893483e19a11fcf65897411d6425d3897b8f37aa2a3c5a711afff",
+        "sha256_lf": "8533c663634893483e19a11fcf65897411d6425d3897b8f37aa2a3c5a711afff",
+        "reason": null
+      },
+      {
+        "path": "build.gradle.kts",
+        "status": "present",
+        "bytes": 157,
+        "sha256": "23afd3f301287629ec6992f3464391a698ee69f8c5ae0a02fa2eccea747b0744",
+        "sha256_lf": "a5989a16ac36f5c1c30a97a2b038699ee06957fab7e994c2f8273cd116e40266",
+        "reason": null
+      },
+      {
+        "path": "package-lock.json",
+        "status": "present",
+        "bytes": 123,
+        "sha256": "d13c516095f66d6aad8e7fb1955fa58079f76d018996b945d51a68db55ddb503",
+        "sha256_lf": "d13c516095f66d6aad8e7fb1955fa58079f76d018996b945d51a68db55ddb503",
+        "reason": null
+      },
+      {
+        "path": "package.json",
+        "status": "present",
+        "bytes": 211,
+        "sha256": "e63f47f9a6acbf8303a53ca8dc42bd9f66cfc8c0d4d2d446036ef98b8c4405b5",
+        "sha256_lf": "e63f47f9a6acbf8303a53ca8dc42bd9f66cfc8c0d4d2d446036ef98b8c4405b5",
+        "reason": null
+      }
+    ]
+  },
+  "privacy": {
+    "paths_redacted": true,
+    "environment_values": "never-captured",
+    "probe_output": "version-only"
+  }
+}
