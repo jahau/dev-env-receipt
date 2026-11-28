@@ -1,0 +1,8 @@
+# LF everywhere so reports and hashes are identical on every platform.
+* text=auto eol=lf
+*.bat text eol=crlf
+*.jar binary
+*.png binary
+# Fixtures keep their exact bytes (CRLF, BOM, malformed input).
+src/test/resources/** -text -diff
+examples/demo-project-*/** -text -diff

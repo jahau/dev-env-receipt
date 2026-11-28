@@ -1,0 +1,12 @@
+# Gradle and build output
+.gradle/
+build/
+.kotlin/
+out/
+
+# IDE and OS files
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
