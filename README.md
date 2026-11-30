@@ -1,6 +1,8 @@
 # dev-env-receipt
 
 [![CI](https://github.com/jahau/dev-env-receipt/actions/workflows/ci.yml/badge.svg)](https://github.com/jahau/dev-env-receipt/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/jahau/dev-env-receipt)](https://github.com/jahau/dev-env-receipt/releases)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 A Kotlin/JVM command-line tool that captures a **receipt** of a development environment (OS,
 architecture, versions of an allowlist of SDKs and tools, and hashes of selected project files)
