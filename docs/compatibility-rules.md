@@ -106,8 +106,8 @@ ranges are not supported; write them out (`^20.1` is `>=20.1 <21`).
 $ dev-env-receipt compat examples/machine-a.json examples/machine-b.json --rules examples/compat-rules.json
 # Development environment compatibility report
 
-- Left: machine-a (dev-env-receipt 0.1.0, schema 1.0)
-- Right: machine-b (dev-env-receipt 0.1.0, schema 1.0)
+- Left: machine-a (dev-env-receipt 0.2.0, schema 1.0)
+- Right: machine-b (dev-env-receipt 0.2.0, schema 1.0)
 - Rules: 10 (rules schema 1.0, sha256:a7b5d4544f3d)
 - Verdict: **incompatible**
 - Summary: 2 incompatible, 1 potentially incompatible, 10 unknown, 6 compatible

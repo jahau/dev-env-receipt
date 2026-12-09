@@ -7,6 +7,8 @@ have their own schema versions; see [docs/schema-compatibility.md](docs/schema-c
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-09
+
 ### Added
 
 - `compat`: a compatibility report built on top of `diff`. Configurable JSON rules (`--rules`)
@@ -48,5 +50,6 @@ have their own schema versions; see [docs/schema-compatibility.md](docs/schema-c
   schema validation and frozen schema hashes; a synthetic two-machine demo; CI on Linux, Windows
   and macOS with Java 17 and 21.
 
-[Unreleased]: https://github.com/jahau/dev-env-receipt/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/jahau/dev-env-receipt/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/jahau/dev-env-receipt/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/jahau/dev-env-receipt/releases/tag/v0.1.0
