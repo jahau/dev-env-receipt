@@ -1,0 +1,182 @@
+{
+  "schema_version": "1.0",
+  "tool": {
+    "name": "dev-env-receipt",
+    "version": "0.1.0"
+  },
+  "label": "machine-a",
+  "platform": {
+    "os_family": "linux",
+    "os_name": "Linux",
+    "os_version": "6.8.0-synthetic",
+    "arch": "x86_64"
+  },
+  "runtime": {
+    "java_version": "21.0.5",
+    "java_vendor": "Eclipse Adoptium",
+    "java_home": null
+  },
+  "probes": [
+    {
+      "id": "cargo",
+      "status": "not-found",
+      "version": null,
+      "executable": null,
+      "detail": null
+    },
+    {
+      "id": "docker",
+      "status": "timeout",
+      "version": null,
+      "executable": null,
+      "detail": "no answer within 5000 ms"
+    },
+    {
+      "id": "dotnet",
+      "status": "not-found",
+      "version": null,
+      "executable": null,
+      "detail": null
+    },
+    {
+      "id": "git",
+      "status": "found",
+      "version": "2.47.1",
+      "executable": null,
+      "detail": null
+    },
+    {
+      "id": "go",
+      "status": "error",
+      "version": null,
+      "executable": null,
+      "detail": "exit code 2"
+    },
+    {
+      "id": "gradle",
+      "status": "not-found",
+      "version": null,
+      "executable": null,
+      "detail": null
+    },
+    {
+      "id": "java",
+      "status": "found",
+      "version": "21.0.5",
+      "executable": null,
+      "detail": null
+    },
+    {
+      "id": "javac",
+      "status": "found",
+      "version": "21.0.5",
+      "executable": null,
+      "detail": null
+    },
+    {
+      "id": "kotlinc",
+      "status": "not-found",
+      "version": null,
+      "executable": null,
+      "detail": null
+    },
+    {
+      "id": "mvn",
+      "status": "not-found",
+      "version": null,
+      "executable": null,
+      "detail": null
+    },
+    {
+      "id": "node",
+      "status": "found",
+      "version": "20.11.1",
+      "executable": null,
+      "detail": null
+    },
+    {
+      "id": "npm",
+      "status": "found",
+      "version": "10.2.4",
+      "executable": null,
+      "detail": null
+    },
+    {
+      "id": "php",
+      "status": "not-found",
+      "version": null,
+      "executable": null,
+      "detail": null
+    },
+    {
+      "id": "python",
+      "status": "not-found",
+      "version": null,
+      "executable": null,
+      "detail": null
+    },
+    {
+      "id": "python3",
+      "status": "found",
+      "version": "3.12.3",
+      "executable": null,
+      "detail": null
+    },
+    {
+      "id": "ruby",
+      "status": "not-found",
+      "version": null,
+      "executable": null,
+      "detail": null
+    },
+    {
+      "id": "rustc",
+      "status": "not-found",
+      "version": null,
+      "executable": null,
+      "detail": null
+    }
+  ],
+  "project_files": {
+    "root": null,
+    "files": [
+      {
+        "path": ".nvmrc",
+        "status": "present",
+        "bytes": 8,
+        "sha256": "a5f676ab77b9e108bc63c8e19771af4d2ebef650a564ce3d096b27edc5208537",
+        "sha256_lf": "a5f676ab77b9e108bc63c8e19771af4d2ebef650a564ce3d096b27edc5208537",
+        "reason": null
+      },
+      {
+        "path": "build.gradle.kts",
+        "status": "present",
+        "bytes": 149,
+        "sha256": "a5989a16ac36f5c1c30a97a2b038699ee06957fab7e994c2f8273cd116e40266",
+        "sha256_lf": "a5989a16ac36f5c1c30a97a2b038699ee06957fab7e994c2f8273cd116e40266",
+        "reason": null
+      },
+      {
+        "path": "package-lock.json",
+        "status": "present",
+        "bytes": 123,
+        "sha256": "dee00f3d7418f42ad1323c542c16718738272c6d184ba597533ab251ea2685d7",
+        "sha256_lf": "dee00f3d7418f42ad1323c542c16718738272c6d184ba597533ab251ea2685d7",
+        "reason": null
+      },
+      {
+        "path": "package.json",
+        "status": "present",
+        "bytes": 211,
+        "sha256": "e63f47f9a6acbf8303a53ca8dc42bd9f66cfc8c0d4d2d446036ef98b8c4405b5",
+        "sha256_lf": "e63f47f9a6acbf8303a53ca8dc42bd9f66cfc8c0d4d2d446036ef98b8c4405b5",
+        "reason": null
+      }
+    ]
+  },
+  "privacy": {
+    "paths_redacted": true,
+    "environment_values": "never-captured",
+    "probe_output": "version-only"
+  }
+}

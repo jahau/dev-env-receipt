@@ -1,0 +1,238 @@
+{
+  "schema_version": "1.0",
+  "tool": {
+    "name": "dev-env-receipt",
+    "version": "0.1.0"
+  },
+  "left": {
+    "label": "machine-a",
+    "schema_version": "1.0",
+    "tool_version": "0.1.0"
+  },
+  "right": {
+    "label": "build-agent-win",
+    "schema_version": "1.0",
+    "tool_version": "0.1.0"
+  },
+  "rules": {
+    "schema_version": "1.0",
+    "count": 12,
+    "sha256_lf": "e73a8baa61fa07bd8b315b3b98341ac0555c88aa26cd36133938d78447c53681"
+  },
+  "verdict": "incompatible",
+  "summary": {
+    "compatible": 7,
+    "potentially_incompatible": 2,
+    "incompatible": 2,
+    "unknown": 4
+  },
+  "findings": [
+    {
+      "section": "platform",
+      "key": "os_family",
+      "change": "changed",
+      "left": "linux",
+      "right": "windows",
+      "classification": "incompatible",
+      "rule": "os-family",
+      "rule_description": "CI and developer machines run Linux or macOS.",
+      "reasons": [
+        "right: os_family 'windows' is not one of the allowed values [linux, macos]"
+      ]
+    },
+    {
+      "section": "platform",
+      "key": "os_name",
+      "change": "changed",
+      "left": "Linux",
+      "right": "Windows 11",
+      "classification": "unknown",
+      "rule": "builtin:no-matching-rule",
+      "rule_description": null,
+      "reasons": [
+        "No rule covers platform 'os_name'; a difference without a rule is not classified as compatible or incompatible."
+      ]
+    },
+    {
+      "section": "platform",
+      "key": "os_version",
+      "change": "changed",
+      "left": "6.8.0-synthetic",
+      "right": "10.0",
+      "classification": "unknown",
+      "rule": "builtin:no-matching-rule",
+      "rule_description": null,
+      "reasons": [
+        "No rule covers platform 'os_version'; a difference without a rule is not classified as compatible or incompatible."
+      ]
+    },
+    {
+      "section": "platform",
+      "key": "arch",
+      "change": "changed",
+      "left": "x86_64",
+      "right": "x86",
+      "classification": "incompatible",
+      "rule": "arch-64-bit",
+      "rule_description": "Native dependencies ship 64-bit binaries only.",
+      "reasons": [
+        "right: arch 'x86' is not one of the allowed values [x86_64, aarch64]"
+      ]
+    },
+    {
+      "section": "platform",
+      "key": "arch",
+      "change": "changed",
+      "left": "x86_64",
+      "right": "x86",
+      "classification": "potentially-incompatible",
+      "rule": "same-arch",
+      "rule_description": "Different architectures can produce different native build outputs.",
+      "reasons": [
+        "left arch 'x86_64' and right 'x86' are not the same"
+      ]
+    },
+    {
+      "section": "runtime",
+      "key": "java_vendor",
+      "change": "changed",
+      "left": "Eclipse Adoptium",
+      "right": "Microsoft",
+      "classification": "unknown",
+      "rule": "builtin:no-matching-rule",
+      "rule_description": null,
+      "reasons": [
+        "No rule covers runtime 'java_vendor'; a difference without a rule is not classified as compatible or incompatible."
+      ]
+    },
+    {
+      "section": "runtime",
+      "key": "java_version",
+      "change": "unchanged",
+      "left": "21.0.5",
+      "right": "21.0.5",
+      "classification": "compatible",
+      "rule": "java-lts",
+      "rule_description": null,
+      "reasons": [
+        "left 21.0.5 and right 21.0.5 are within the range 17.x || 21.x"
+      ]
+    },
+    {
+      "section": "runtime",
+      "key": "java_version",
+      "change": "unchanged",
+      "left": "21.0.5",
+      "right": "21.0.5",
+      "classification": "compatible",
+      "rule": "java-same-major",
+      "rule_description": null,
+      "reasons": [
+        "left 21.0.5 and right 21.0.5 have the same major version"
+      ]
+    },
+    {
+      "section": "probe",
+      "key": "docker",
+      "change": "changed",
+      "left": "timeout",
+      "right": "not-found",
+      "classification": "unknown",
+      "rule": "docker-recent",
+      "rule_description": null,
+      "reasons": [
+        "left: docker could not be checked (probe status timeout)",
+        "right: docker is not-found and the rule does not mark it required, so its absence is not classified"
+      ]
+    },
+    {
+      "section": "probe",
+      "key": "git",
+      "change": "unchanged",
+      "left": "2.47.1",
+      "right": "2.47.1",
+      "classification": "compatible",
+      "rule": "git-required",
+      "rule_description": null,
+      "reasons": [
+        "required git is available on both sides",
+        "left 2.47.1 and right 2.47.1 are within the range >=2.30"
+      ]
+    },
+    {
+      "section": "probe",
+      "key": "node",
+      "change": "changed",
+      "left": "20.11.1",
+      "right": "20.18.0",
+      "classification": "compatible",
+      "rule": "node-range",
+      "rule_description": "package.json engines: >=20.11 <21",
+      "reasons": [
+        "required node is available on both sides",
+        "left 20.11.1 and right 20.18.0 are within the range >=20.11 <21"
+      ]
+    },
+    {
+      "section": "probe",
+      "key": "node",
+      "change": "changed",
+      "left": "20.11.1",
+      "right": "20.18.0",
+      "classification": "potentially-incompatible",
+      "rule": "node-same-minor",
+      "rule_description": null,
+      "reasons": [
+        "left 20.11.1 and right 20.18.0 differ in the minor version"
+      ]
+    },
+    {
+      "section": "probe",
+      "key": "python3",
+      "change": "changed",
+      "left": "3.12.3",
+      "right": "3.12.1",
+      "classification": "compatible",
+      "rule": "python-3.12",
+      "rule_description": null,
+      "reasons": [
+        "left 3.12.3 and right 3.12.1 are within the range 3.12"
+      ]
+    },
+    {
+      "section": "file",
+      "key": "build.gradle.kts",
+      "change": "unchanged",
+      "left": "sha256:a5989a16ac36",
+      "right": "sha256:a5989a16ac36",
+      "classification": "compatible",
+      "rule": "build-script",
+      "rule_description": null,
+      "reasons": [
+        "build.gradle.kts has the same content apart from line endings on both sides"
+      ]
+    },
+    {
+      "section": "file",
+      "key": "package-lock.json",
+      "change": "unchanged",
+      "left": "sha256:dee00f3d7418",
+      "right": "sha256:dee00f3d7418",
+      "classification": "compatible",
+      "rule": "lockfile-required",
+      "rule_description": null,
+      "reasons": [
+        "required package-lock.json is available on both sides",
+        "package-lock.json has the same content on both sides"
+      ]
+    }
+  ],
+  "notes": [
+    "Paths, probe executables and java_home are not compared.",
+    "Differences that no rule covers are unknown (rule builtin:no-matching-rule); only a failed rule makes a finding incompatible or potentially incompatible."
+  ],
+  "privacy": {
+    "redacted_values": 0,
+    "paths_compared": false
+  }
+}

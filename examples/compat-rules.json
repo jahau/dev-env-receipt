@@ -1,0 +1,80 @@
+{
+  "schema_version": "1.0",
+  "rules": [
+    {
+      "id": "os-supported",
+      "section": "platform",
+      "key": "os_family",
+      "severity": "incompatible",
+      "allowed": ["linux", "macos"],
+      "description": "The demo project is built on Linux and macOS only."
+    },
+    {
+      "id": "arch-supported",
+      "section": "platform",
+      "key": "arch",
+      "severity": "incompatible",
+      "allowed": ["x86_64", "aarch64"]
+    },
+    {
+      "id": "java-17-or-later",
+      "section": "runtime",
+      "key": "java_version",
+      "severity": "incompatible",
+      "versions": ">=17"
+    },
+    {
+      "id": "java-same-major",
+      "section": "runtime",
+      "key": "java_version",
+      "severity": "potentially-incompatible",
+      "match": "major"
+    },
+    {
+      "id": "git-required",
+      "section": "probe",
+      "key": "git",
+      "severity": "incompatible",
+      "required": true,
+      "versions": ">=2.30"
+    },
+    {
+      "id": "node-20",
+      "section": "probe",
+      "key": "node",
+      "severity": "incompatible",
+      "required": true,
+      "versions": "20.x",
+      "description": "The frontend toolchain is pinned to Node.js 20 LTS (.nvmrc)."
+    },
+    {
+      "id": "python-same-minor",
+      "section": "probe",
+      "key": "python3",
+      "severity": "potentially-incompatible",
+      "match": "minor"
+    },
+    {
+      "id": "docker-24-or-later",
+      "section": "probe",
+      "key": "docker",
+      "severity": "potentially-incompatible",
+      "versions": ">=24"
+    },
+    {
+      "id": "lockfile-identical",
+      "section": "file",
+      "key": "package-lock.json",
+      "severity": "incompatible",
+      "required": true,
+      "match": "exact"
+    },
+    {
+      "id": "build-script-same",
+      "section": "file",
+      "key": "build.gradle.kts",
+      "severity": "potentially-incompatible",
+      "match": "ignore-line-endings"
+    }
+  ]
+}
