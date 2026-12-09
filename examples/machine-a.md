@@ -1,7 +1,7 @@
 # Development environment receipt
 
 - Label: machine-a
-- Tool: dev-env-receipt 0.1.0 (snapshot schema 1.0)
+- Tool: dev-env-receipt 0.2.0 (snapshot schema 1.0)
 
 ## Platform
 
