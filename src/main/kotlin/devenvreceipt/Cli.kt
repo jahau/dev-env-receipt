@@ -18,7 +18,10 @@ class Context(
     val home: String?,
 )
 
-/** Exit codes: 0 ok, 1 differences with --fail-on-changes, 2 usage error or malformed input, 3 I/O error. */
+/**
+ * Exit codes: 0 ok, 1 differences with --fail-on-changes or findings at the --fail-on level, 2 usage
+ * error or malformed input, 3 I/O error.
+ */
 object Cli {
     const val OK = 0
     const val CHANGES = 1
@@ -35,8 +38,10 @@ object Cli {
         |Usage:
         |  dev-env-receipt snapshot [options]          Capture this machine's environment manifest
         |  dev-env-receipt diff LEFT.json RIGHT.json   Compare two snapshots
+        |  dev-env-receipt compat LEFT.json RIGHT.json [--rules RULES.json]
+        |                                              Classify the differences with compatibility rules
         |  dev-env-receipt probes                      List the allowlisted version probes
-        |  dev-env-receipt schema snapshot|diff        Print a JSON Schema
+        |  dev-env-receipt schema NAME                 Print a JSON Schema: snapshot, diff, compat, compat-rules
         |  dev-env-receipt --help | --version
         |
         |snapshot options:
@@ -53,6 +58,12 @@ object Cli {
         |diff options:
         |  --format markdown|json   (default: markdown)
         |  --fail-on-changes    Exit 1 when the snapshots differ
+        |
+        |compat options:
+        |  --rules FILE         Compatibility rules (JSON); without it every difference is unknown
+        |  --format markdown|json   (default: markdown)
+        |  --fail-on LEVEL      Exit 1 when a finding is at least LEVEL: incompatible,
+        |                       potentially-incompatible or unknown
         |
         |Common options:
         |  --output FILE        Write to FILE instead of standard output
@@ -91,6 +102,7 @@ object Cli {
             "--version" -> { ctx.out.print("dev-env-receipt $version\n"); OK }
             "snapshot" -> snapshot(Options.parse(args.drop(1), SNAPSHOT_FLAGS, SNAPSHOT_VALUES), ctx)
             "diff" -> diff(Options.parse(args.drop(1), DIFF_FLAGS, DIFF_VALUES), ctx)
+            "compat" -> compat(Options.parse(args.drop(1), COMPAT_FLAGS, COMPAT_VALUES), ctx)
             "probes" -> {
                 if (args.size > 1) throw UsageException("probes takes no arguments")
                 val sb = StringBuilder()
@@ -99,9 +111,9 @@ object Cli {
                 OK
             }
             "schema" -> {
-                val which = args.getOrNull(1) ?: throw UsageException("schema needs 'snapshot' or 'diff'")
-                if (args.size > 2 || which !in setOf("snapshot", "diff")) throw UsageException("schema needs 'snapshot' or 'diff'")
-                ctx.out.print(resource("/schemas/$which-v1.schema.json"))
+                val which = args.getOrNull(1) ?: throw UsageException("schema needs one of ${SCHEMAS.keys.joinToString()}")
+                if (args.size > 2 || which !in SCHEMAS) throw UsageException("schema needs one of ${SCHEMAS.keys.joinToString()}")
+                ctx.out.print(resource("/schemas/${SCHEMAS.getValue(which)}"))
                 OK
             }
             else -> throw UsageException("unknown command '${Codec.clip(args[0])}'")
@@ -112,6 +124,14 @@ object Cli {
     private val SNAPSHOT_VALUES = setOf("--project", "--file", "--probe", "--timeout-ms", "--label", "--format", "--output")
     private val DIFF_FLAGS = setOf("--fail-on-changes", "--force")
     private val DIFF_VALUES = setOf("--format", "--output")
+    private val COMPAT_FLAGS = setOf("--force")
+    private val COMPAT_VALUES = setOf("--rules", "--format", "--fail-on", "--output")
+    private val SCHEMAS = linkedMapOf(
+        "snapshot" to "snapshot-v1.schema.json",
+        "diff" to "diff-v1.schema.json",
+        "compat" to "compat-v1.schema.json",
+        "compat-rules" to "compat-rules-v1.schema.json",
+    )
 
     private fun snapshot(o: Options, ctx: Context): Int {
         if (o.positional.isNotEmpty()) throw UsageException("snapshot takes no positional arguments")
@@ -170,6 +190,25 @@ object Cli {
         val differs = report.summary.added + report.summary.removed + report.summary.changed > 0
         return if (differs && o.has("--fail-on-changes")) CHANGES else OK
     }
+
+    private fun compat(o: Options, ctx: Context): Int {
+        if (o.positional.size != 2) throw UsageException("compat needs exactly two snapshot files")
+        val format = o.single("--format") ?: "markdown"
+        if (format !in setOf("json", "markdown")) throw UsageException("unknown format '${Codec.clip(format)}' (expected markdown or json)")
+        val failOn = o.single("--fail-on")?.also {
+            if (it !in FAIL_ON_LEVELS) throw UsageException("--fail-on must be one of ${FAIL_ON_LEVELS.joinToString()}")
+        }
+        val output = o.single("--output")?.let { ctx.workingDirectory.resolve(it) }
+        checkOutput(output, o.has("--force"))
+        val rules = o.single("--rules")?.let { Codec.readRules(ctx.workingDirectory.resolve(it)) }
+        val left = Codec.readSnapshot(ctx.workingDirectory.resolve(o.positional[0]))
+        val right = Codec.readSnapshot(ctx.workingDirectory.resolve(o.positional[1]))
+        val report = Compatibility.report(left, right, rules, version)
+        emit(if (format == "json") Codec.encode(report) else Markdown.compat(report), output, o.has("--force"), ctx)
+        return if (failOn != null && Compatibility.fails(report, failOn)) CHANGES else OK
+    }
+
+    private val FAIL_ON_LEVELS = listOf(Finding.INCOMPATIBLE, Finding.POTENTIALLY_INCOMPATIBLE, Finding.UNKNOWN)
 
     class OutputExistsException(message: String) : Exception(message)
 
