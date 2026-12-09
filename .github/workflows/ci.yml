@@ -53,6 +53,10 @@ jobs:
           run probes
           run snapshot --no-probes --format markdown
           run diff examples/machine-a.json examples/machine-b.json >/dev/null
+          run compat examples/machine-a.json examples/machine-b.json --rules examples/compat-rules.json >/dev/null
+          if run compat examples/machine-a.json examples/machine-b.json --rules examples/compat-rules.json --fail-on incompatible >/dev/null; then
+            echo "expected --fail-on incompatible to exit 1"; exit 1
+          fi
           test -f build/install/dev-env-receipt/THIRD-PARTY-NOTICES.md
 
   ci:

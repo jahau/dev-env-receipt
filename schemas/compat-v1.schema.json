@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/jahau/dev-env-receipt/blob/main/schemas/compat-v1.schema.json",
+  "title": "dev-env-receipt compatibility report",
+  "description": "Compatibility report schema 1.x. Minor versions only add optional properties.",
+  "type": "object",
+  "required": ["schema_version", "tool", "left", "right", "rules", "verdict", "summary", "findings", "notes", "privacy"],
+  "properties": {
+    "schema_version": { "type": "string", "pattern": "^1\\.[0-9]{1,4}$" },
+    "tool": {
+      "type": "object",
+      "required": ["name", "version"],
+      "properties": {
+        "name": { "const": "dev-env-receipt" },
+        "version": { "type": "string" }
+      }
+    },
+    "left": { "$ref": "#/$defs/side" },
+    "right": { "$ref": "#/$defs/side" },
+    "rules": {
+      "type": "object",
+      "required": ["schema_version", "count", "sha256_lf"],
+      "properties": {
+        "schema_version": { "type": ["string", "null"], "description": "null when no rules file was given" },
+        "count": { "type": "integer", "minimum": 0 },
+        "sha256_lf": { "type": ["string", "null"], "pattern": "^[0-9a-f]{64}$", "description": "SHA-256 of the rules file after CRLF-to-LF conversion" }
+      }
+    },
+    "verdict": { "$ref": "#/$defs/classification" },
+    "summary": {
+      "type": "object",
+      "required": ["compatible", "potentially_incompatible", "incompatible", "unknown"],
+      "properties": {
+        "compatible": { "type": "integer", "minimum": 0 },
+        "potentially_incompatible": { "type": "integer", "minimum": 0 },
+        "incompatible": { "type": "integer", "minimum": 0 },
+        "unknown": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["section", "key", "change", "left", "right", "classification", "rule", "rule_description", "reasons"],
+        "properties": {
+          "section": { "enum": ["platform", "runtime", "probe", "file"] },
+          "key": { "type": "string" },
+          "change": { "enum": ["added", "removed", "changed", "line-endings-only", "unchanged"] },
+          "left": { "type": ["string", "null"] },
+          "right": { "type": ["string", "null"] },
+          "classification": { "$ref": "#/$defs/classification" },
+          "rule": { "type": "string", "description": "id of the configured rule, or builtin:no-matching-rule" },
+          "rule_description": { "type": ["string", "null"] },
+          "reasons": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "notes": { "type": "array", "items": { "type": "string" } },
+    "privacy": {
+      "type": "object",
+      "required": ["redacted_values", "paths_compared"],
+      "properties": {
+        "redacted_values": { "type": "integer", "minimum": 0 },
+        "paths_compared": { "const": false }
+      }
+    }
+  },
+  "$defs": {
+    "side": {
+      "type": "object",
+      "required": ["label", "schema_version", "tool_version"],
+      "properties": {
+        "label": { "type": ["string", "null"] },
+        "schema_version": { "type": "string" },
+        "tool_version": { "type": "string" }
+      }
+    },
+    "classification": { "enum": ["compatible", "potentially-incompatible", "incompatible", "unknown"] }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/jahau/dev-env-receipt/blob/main/schemas/compat-rules-v1.schema.json",
+  "title": "dev-env-receipt compatibility rules",
+  "description": "Compatibility rules schema 1.x. Readers reject unknown properties, so a misspelt check is an error rather than silently ignored. See docs/compatibility-rules.md for which checks apply to which section.",
+  "type": "object",
+  "required": ["schema_version", "rules"],
+  "properties": {
+    "schema_version": { "type": "string", "pattern": "^1\\.[0-9]{1,4}$" },
+    "rules": {
+      "type": "array",
+      "maxItems": 1000,
+      "items": {
+        "type": "object",
+        "required": ["id", "section", "key", "severity"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._-]{0,63}$" },
+          "section": { "enum": ["platform", "runtime", "probe", "file"] },
+          "key": { "type": "string", "maxLength": 512, "description": "platform: os_family, os_name, os_version, arch; runtime: java_vendor, java_version; probe: a probe id; file: a relative project path" },
+          "severity": { "enum": ["incompatible", "potentially-incompatible"], "description": "classification when a check fails" },
+          "description": { "type": ["string", "null"], "maxLength": 200 },
+          "required": { "type": ["boolean", "null"], "description": "probe and file rules: the tool must be found / the file present on both sides" },
+          "allowed": { "type": ["array", "null"], "maxItems": 100, "items": { "type": "string", "maxLength": 128 }, "description": "platform and runtime rules: permitted values" },
+          "versions": { "type": ["string", "null"], "maxLength": 200, "description": "probes, os_version, java_version: a version range such as '>=20 <21 || 22.x'" },
+          "match": { "enum": ["exact", "major", "minor", "ignore-line-endings", null], "description": "how left and right must agree" }
+        }
+      }
+    }
+  }
+}

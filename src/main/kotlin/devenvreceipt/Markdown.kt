@@ -76,6 +76,49 @@ object Markdown {
         return o.toString()
     }
 
+    fun compat(c: CompatReport): String {
+        val o = StringBuilder()
+        o.line("# Development environment compatibility report")
+        o.line()
+        o.line("- Left: ${side(c.left)}")
+        o.line("- Right: ${side(c.right)}")
+        val rules = c.rules
+        o.line(
+            if (rules.schemaVersion == null) "- Rules: none given"
+            else "- Rules: ${rules.count} (rules schema ${cell(rules.schemaVersion)}, sha256:${rules.sha256Lf?.take(12) ?: "-"})",
+        )
+        o.line("- Verdict: **${cell(c.verdict)}**")
+        val s = c.summary
+        o.line("- Summary: ${s.incompatible} incompatible, ${s.potentiallyIncompatible} potentially incompatible, ${s.unknown} unknown, ${s.compatible} compatible")
+        o.line()
+        if (c.findings.isEmpty()) {
+            o.line("No findings.")
+        } else {
+            o.line("| Classification | Section | Item | Change | Left | Right | Rule | Reasons |")
+            o.line("|---|---|---|---|---|---|---|---|")
+            for (f in c.findings) {
+                val reasons = f.reasons.joinToString("; ") { cell(it) }
+                o.line(
+                    "| ${cell(f.classification)} | ${cell(f.section)} | ${cell(f.key)} | ${cell(f.change)} | ${f.left?.let(::cell) ?: "-"} | " +
+                        "${f.right?.let(::cell) ?: "-"} | ${cell(f.rule)} | $reasons |",
+                )
+            }
+        }
+        val described = c.findings.filter { it.ruleDescription != null }.associate { it.rule to it.ruleDescription!! }
+        if (described.isNotEmpty()) {
+            o.line()
+            o.line("## Rules")
+            o.line()
+            for ((id, description) in described.toSortedMap()) o.line("- ${cell(id)}: ${cell(description)}")
+        }
+        o.line()
+        o.line("## Notes")
+        o.line()
+        c.notes.forEach { o.line("- ${cell(it)}") }
+        if (c.privacy.redactedValues > 0) o.line("- ${c.privacy.redactedValues} value(s) were redacted.")
+        return o.toString()
+    }
+
     private fun side(s: DiffSide): String =
         "${s.label?.let(::cell) ?: "_unlabelled_"} (dev-env-receipt ${cell(s.toolVersion)}, schema ${cell(s.schemaVersion)})"
 

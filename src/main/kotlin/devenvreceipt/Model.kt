@@ -121,3 +121,98 @@ data class DiffReport(
     val changes: List<Change>,
     val notes: List<String>,
 )
+
+/** Compatibility report schema version written by this tool. */
+const val COMPAT_SCHEMA_VERSION = "1.0"
+
+/** Compatibility rules schema version written in examples. Readers accept any 1.x. */
+const val COMPAT_RULES_SCHEMA_VERSION = "1.0"
+
+/**
+ * One configurable compatibility rule. It targets one item of the diff model ([section] and [key]
+ * as in [Change]) and holds one or more checks; [severity] is the classification when a check
+ * fails. Unknown properties are rejected so a misspelt check cannot be silently ignored.
+ */
+@Serializable
+data class CompatRule(
+    val id: String,
+    val section: String,
+    val key: String,
+    val severity: String,
+    val description: String? = null,
+    val required: Boolean? = null,
+    val allowed: List<String>? = null,
+    val versions: String? = null,
+    val match: String? = null,
+)
+
+@Serializable
+data class CompatRules(
+    @SerialName("schema_version") val schemaVersion: String,
+    val rules: List<CompatRule>,
+)
+
+@Serializable
+data class RulesInfo(
+    @SerialName("schema_version") val schemaVersion: String?,
+    val count: Int,
+    @SerialName("sha256_lf") val sha256Lf: String?,
+)
+
+@Serializable
+data class CompatSummary(
+    val compatible: Int,
+    @SerialName("potentially_incompatible") val potentiallyIncompatible: Int,
+    val incompatible: Int,
+    val unknown: Int,
+)
+
+/** A classified finding: which rule produced it, for which diff item, and why. */
+@Serializable
+data class Finding(
+    val section: String,
+    val key: String,
+    val change: String,
+    val left: String?,
+    val right: String?,
+    val classification: String,
+    val rule: String,
+    @SerialName("rule_description") val ruleDescription: String?,
+    val reasons: List<String>,
+) {
+    companion object {
+        const val COMPATIBLE = "compatible"
+        const val POTENTIALLY_INCOMPATIBLE = "potentially-incompatible"
+        const val INCOMPATIBLE = "incompatible"
+        const val UNKNOWN = "unknown"
+
+        /** From least to most severe; used for the verdict and `--fail-on`. */
+        val SEVERITY_ORDER = listOf(COMPATIBLE, UNKNOWN, POTENTIALLY_INCOMPATIBLE, INCOMPATIBLE)
+
+        /** [change] of a finding whose item is identical in both snapshots. */
+        const val UNCHANGED = "unchanged"
+
+        /** Rule id of findings for differences that no configured rule covers. */
+        const val NO_MATCHING_RULE = "builtin:no-matching-rule"
+    }
+}
+
+@Serializable
+data class CompatPrivacy(
+    @SerialName("redacted_values") val redactedValues: Int,
+    @SerialName("paths_compared") val pathsCompared: Boolean = false,
+)
+
+@Serializable
+data class CompatReport(
+    @SerialName("schema_version") val schemaVersion: String,
+    val tool: ToolInfo,
+    val left: DiffSide,
+    val right: DiffSide,
+    val rules: RulesInfo,
+    val verdict: String,
+    val summary: CompatSummary,
+    val findings: List<Finding>,
+    val notes: List<String>,
+    val privacy: CompatPrivacy,
+)
