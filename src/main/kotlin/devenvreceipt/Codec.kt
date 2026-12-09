@@ -37,8 +37,20 @@ object Codec {
 
     fun encode(diff: DiffReport): String = writer.encodeToString(DiffReport.serializer(), diff) + "\n"
 
+    fun encode(report: CompatReport): String = writer.encodeToString(CompatReport.serializer(), report) + "\n"
+
     fun readSnapshot(file: Path): Snapshot {
         val name = file.fileName?.toString() ?: file.toString()
+        return decodeSnapshot(readText(file, name), name)
+    }
+
+    fun readRules(file: Path): RuleSet {
+        val name = file.fileName?.toString() ?: file.toString()
+        return decodeRules(readText(file, name), name)
+    }
+
+    /** Reads untrusted input: a regular file of at most [MAX_INPUT_BYTES], strict UTF-8, BOM removed. */
+    private fun readText(file: Path, name: String): String {
         if (!Files.isRegularFile(file)) throw MalformedInputException("$name is not a readable file")
         val size = Files.size(file)
         if (size > MAX_INPUT_BYTES) throw MalformedInputException("$name is larger than ${MAX_INPUT_BYTES / 1024 / 1024} MiB")
@@ -48,7 +60,89 @@ object Codec {
         } catch (_: java.nio.charset.CharacterCodingException) {
             throw MalformedInputException("$name is not valid UTF-8")
         }
-        return decodeSnapshot(text.removePrefix(Char(0xFEFF).toString()), name)
+        return text.removePrefix(Char(0xFEFF).toString())
+    }
+
+    // Rules are strict: an unknown or misspelt property is an error, never silently ignored.
+    private val rulesReader = Json {
+        ignoreUnknownKeys = false
+        isLenient = false
+        allowSpecialFloatingPointValues = false
+        allowTrailingComma = false
+        allowComments = false
+    }
+
+    private const val MAX_RULES = 1000
+    private val RULE_ID = Regex("^[a-z0-9][a-z0-9._-]{0,63}$")
+    private val PROBE_ID = Regex("^[a-z0-9][a-z0-9._-]{0,31}$")
+
+    fun decodeRules(text: String, name: String = "rules"): RuleSet {
+        val rules = try {
+            rulesReader.decodeFromString(CompatRules.serializer(), text)
+        } catch (e: SerializationException) {
+            throw MalformedInputException("$name is not a dev-env-receipt rules file: ${firstLine(e.message)}")
+        } catch (e: IllegalArgumentException) {
+            throw MalformedInputException("$name is not a dev-env-receipt rules file: ${firstLine(e.message)}")
+        }
+        validate(rules, name)
+        val sha = java.util.HexFormat.of().formatHex(
+            java.security.MessageDigest.getInstance("SHA-256").digest(text.replace("\r\n", "\n").toByteArray(Charsets.UTF_8)),
+        )
+        return RuleSet(rules.schemaVersion, rules.rules, sha)
+    }
+
+    private fun validate(set: CompatRules, name: String) {
+        if (!SCHEMA_1.matches(set.schemaVersion)) {
+            throw MalformedInputException("$name: unsupported schema_version '${clip(set.schemaVersion)}' (this version reads 1.x)")
+        }
+        if (set.rules.size > MAX_RULES) throw MalformedInputException("$name: too many rules (${set.rules.size})")
+        val ids = HashSet<String>()
+        for (r in set.rules) {
+            fun fail(msg: String): Nothing = throw MalformedInputException("$name: rule '${clip(r.id)}': $msg")
+            if (!RULE_ID.matches(r.id)) fail("id must be 1 to 64 lower-case letters, digits, '.', '_' or '-'")
+            if (!ids.add(r.id)) fail("id appears twice")
+            if (r.section !in RuleSet.SECTIONS) fail("section must be one of ${RuleSet.SECTIONS.joinToString()}")
+            when (r.section) {
+                "platform" -> if (r.key !in RuleSet.PLATFORM_KEYS) fail("platform key must be one of ${RuleSet.PLATFORM_KEYS.joinToString()}")
+                "runtime" -> if (r.key !in RuleSet.RUNTIME_KEYS) fail("runtime key must be one of ${RuleSet.RUNTIME_KEYS.joinToString()}")
+                "probe" -> if (!PROBE_ID.matches(r.key)) fail("probe key '${clip(r.key)}' is not a probe id")
+                "file" -> {
+                    val normalised = try {
+                        ProjectFileCollector.normalise(r.key)
+                    } catch (e: ProjectFileCollector.InvalidPathException) {
+                        fail("file key: ${e.message}")
+                    }
+                    if (normalised != r.key || r.key.length > 512) fail("file key must be a normalised relative path such as 'gradle/libs.versions.toml'")
+                }
+            }
+            if (r.severity !in RuleSet.SEVERITIES) fail("severity must be '${Finding.INCOMPATIBLE}' or '${Finding.POTENTIALLY_INCOMPATIBLE}'")
+            r.description?.let { if (it.length > 200 || it.any { c -> c.code < 32 || c.code == 127 }) fail("description must be at most 200 characters without control characters") }
+            if (r.required != true && r.allowed == null && r.versions == null && r.match == null) {
+                fail("has no check; give at least one of required, allowed, versions or match")
+            }
+            if (r.required != null && r.section !in setOf("probe", "file")) fail("required applies only to probe and file rules")
+            r.allowed?.let { allowed ->
+                if (r.section !in setOf("platform", "runtime")) fail("allowed applies only to platform and runtime rules")
+                if (allowed.isEmpty() || allowed.size > 100) fail("allowed must list 1 to 100 values")
+                if (allowed.any { it.isEmpty() || it.length > 128 || it.any { c -> c.code < 32 || c.code == 127 } }) fail("allowed values must be 1 to 128 characters")
+            }
+            r.versions?.let { range ->
+                if (!RuleSet.isVersioned(r.section, r.key)) fail("versions applies only to probes, platform os_version and runtime java_version")
+                try {
+                    VersionRange.parse(range)
+                } catch (e: VersionRange.InvalidRangeException) {
+                    fail(e.message.orEmpty())
+                }
+            }
+            r.match?.let { match ->
+                val allowed = when {
+                    r.section == "file" -> RuleSet.FILE_MATCHES
+                    RuleSet.isVersioned(r.section, r.key) -> RuleSet.VERSION_MATCHES
+                    else -> setOf("exact")
+                }
+                if (match !in allowed) fail("match for ${r.section} '${clip(r.key)}' must be one of ${allowed.sorted().joinToString()}")
+            }
+        }
     }
 
     fun decodeSnapshot(text: String, name: String = "input"): Snapshot {

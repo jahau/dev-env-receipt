@@ -1,0 +1,287 @@
+{
+  "schema_version": "1.0",
+  "tool": {
+    "name": "dev-env-receipt",
+    "version": "0.1.0"
+  },
+  "left": {
+    "label": "machine-a",
+    "schema_version": "1.0",
+    "tool_version": "0.1.0"
+  },
+  "right": {
+    "label": "machine-b",
+    "schema_version": "1.0",
+    "tool_version": "0.1.0"
+  },
+  "rules": {
+    "schema_version": "1.0",
+    "count": 10,
+    "sha256_lf": "a7b5d4544f3d7b9ea7e387ecc647600ba01d9bf72b13ba78cfdcd4f45cc1f12a"
+  },
+  "verdict": "incompatible",
+  "summary": {
+    "compatible": 6,
+    "potentially_incompatible": 1,
+    "incompatible": 2,
+    "unknown": 10
+  },
+  "findings": [
+    {
+      "section": "platform",
+      "key": "os_family",
+      "change": "changed",
+      "left": "linux",
+      "right": "macos",
+      "classification": "compatible",
+      "rule": "os-supported",
+      "rule_description": "The demo project is built on Linux and macOS only.",
+      "reasons": [
+        "left 'linux' and right 'macos' are allowed values of os_family"
+      ]
+    },
+    {
+      "section": "platform",
+      "key": "os_name",
+      "change": "changed",
+      "left": "Linux",
+      "right": "Mac OS X",
+      "classification": "unknown",
+      "rule": "builtin:no-matching-rule",
+      "rule_description": null,
+      "reasons": [
+        "No rule covers platform 'os_name'; a difference without a rule is not classified as compatible or incompatible."
+      ]
+    },
+    {
+      "section": "platform",
+      "key": "os_version",
+      "change": "changed",
+      "left": "6.8.0-synthetic",
+      "right": "15.1",
+      "classification": "unknown",
+      "rule": "builtin:no-matching-rule",
+      "rule_description": null,
+      "reasons": [
+        "No rule covers platform 'os_version'; a difference without a rule is not classified as compatible or incompatible."
+      ]
+    },
+    {
+      "section": "platform",
+      "key": "arch",
+      "change": "changed",
+      "left": "x86_64",
+      "right": "aarch64",
+      "classification": "compatible",
+      "rule": "arch-supported",
+      "rule_description": null,
+      "reasons": [
+        "left 'x86_64' and right 'aarch64' are allowed values of arch"
+      ]
+    },
+    {
+      "section": "runtime",
+      "key": "java_vendor",
+      "change": "changed",
+      "left": "Eclipse Adoptium",
+      "right": "Azul Systems, Inc.",
+      "classification": "unknown",
+      "rule": "builtin:no-matching-rule",
+      "rule_description": null,
+      "reasons": [
+        "No rule covers runtime 'java_vendor'; a difference without a rule is not classified as compatible or incompatible."
+      ]
+    },
+    {
+      "section": "runtime",
+      "key": "java_version",
+      "change": "changed",
+      "left": "21.0.5",
+      "right": "21.0.6",
+      "classification": "compatible",
+      "rule": "java-17-or-later",
+      "rule_description": null,
+      "reasons": [
+        "left 21.0.5 and right 21.0.6 are within the range >=17"
+      ]
+    },
+    {
+      "section": "runtime",
+      "key": "java_version",
+      "change": "changed",
+      "left": "21.0.5",
+      "right": "21.0.6",
+      "classification": "compatible",
+      "rule": "java-same-major",
+      "rule_description": null,
+      "reasons": [
+        "left 21.0.5 and right 21.0.6 have the same major version"
+      ]
+    },
+    {
+      "section": "probe",
+      "key": "docker",
+      "change": "changed",
+      "left": "timeout",
+      "right": "27.3.1",
+      "classification": "unknown",
+      "rule": "docker-24-or-later",
+      "rule_description": null,
+      "reasons": [
+        "left: docker could not be checked (probe status timeout)"
+      ]
+    },
+    {
+      "section": "probe",
+      "key": "git",
+      "change": "unchanged",
+      "left": "2.47.1",
+      "right": "2.47.1",
+      "classification": "compatible",
+      "rule": "git-required",
+      "rule_description": null,
+      "reasons": [
+        "required git is available on both sides",
+        "left 2.47.1 and right 2.47.1 are within the range >=2.30"
+      ]
+    },
+    {
+      "section": "probe",
+      "key": "go",
+      "change": "changed",
+      "left": "error",
+      "right": "1.23.4",
+      "classification": "unknown",
+      "rule": "builtin:no-matching-rule",
+      "rule_description": null,
+      "reasons": [
+        "No rule covers probe 'go'; a difference without a rule is not classified as compatible or incompatible."
+      ]
+    },
+    {
+      "section": "probe",
+      "key": "gradle",
+      "change": "changed",
+      "left": "not-found",
+      "right": "9.9.3",
+      "classification": "unknown",
+      "rule": "builtin:no-matching-rule",
+      "rule_description": null,
+      "reasons": [
+        "No rule covers probe 'gradle'; a difference without a rule is not classified as compatible or incompatible."
+      ]
+    },
+    {
+      "section": "probe",
+      "key": "java",
+      "change": "changed",
+      "left": "21.0.5",
+      "right": "21.0.6",
+      "classification": "unknown",
+      "rule": "builtin:no-matching-rule",
+      "rule_description": null,
+      "reasons": [
+        "No rule covers probe 'java'; a difference without a rule is not classified as compatible or incompatible."
+      ]
+    },
+    {
+      "section": "probe",
+      "key": "javac",
+      "change": "changed",
+      "left": "21.0.5",
+      "right": "21.0.6",
+      "classification": "unknown",
+      "rule": "builtin:no-matching-rule",
+      "rule_description": null,
+      "reasons": [
+        "No rule covers probe 'javac'; a difference without a rule is not classified as compatible or incompatible."
+      ]
+    },
+    {
+      "section": "probe",
+      "key": "node",
+      "change": "changed",
+      "left": "20.11.1",
+      "right": "22.3.0",
+      "classification": "incompatible",
+      "rule": "node-20",
+      "rule_description": "The frontend toolchain is pinned to Node.js 20 LTS (.nvmrc).",
+      "reasons": [
+        "right: node 22.3.0 is outside the range 20.x"
+      ]
+    },
+    {
+      "section": "probe",
+      "key": "npm",
+      "change": "changed",
+      "left": "10.2.4",
+      "right": "10.8.1",
+      "classification": "unknown",
+      "rule": "builtin:no-matching-rule",
+      "rule_description": null,
+      "reasons": [
+        "No rule covers probe 'npm'; a difference without a rule is not classified as compatible or incompatible."
+      ]
+    },
+    {
+      "section": "probe",
+      "key": "python3",
+      "change": "changed",
+      "left": "3.12.3",
+      "right": "3.13.0",
+      "classification": "potentially-incompatible",
+      "rule": "python-same-minor",
+      "rule_description": null,
+      "reasons": [
+        "left 3.12.3 and right 3.13.0 differ in the minor version"
+      ]
+    },
+    {
+      "section": "file",
+      "key": ".nvmrc",
+      "change": "changed",
+      "left": "sha256:a5f676ab77b9",
+      "right": "sha256:8533c6636348",
+      "classification": "unknown",
+      "rule": "builtin:no-matching-rule",
+      "rule_description": null,
+      "reasons": [
+        "No rule covers file '.nvmrc'; a difference without a rule is not classified as compatible or incompatible."
+      ]
+    },
+    {
+      "section": "file",
+      "key": "build.gradle.kts",
+      "change": "line-endings-only",
+      "left": "sha256:a5989a16ac36",
+      "right": "sha256:23afd3f30128",
+      "classification": "compatible",
+      "rule": "build-script-same",
+      "rule_description": null,
+      "reasons": [
+        "build.gradle.kts has the same content apart from line endings on both sides"
+      ]
+    },
+    {
+      "section": "file",
+      "key": "package-lock.json",
+      "change": "changed",
+      "left": "sha256:dee00f3d7418",
+      "right": "sha256:d13c516095f6",
+      "classification": "incompatible",
+      "rule": "lockfile-identical",
+      "rule_description": null,
+      "reasons": [
+        "package-lock.json differs in content between left and right"
+      ]
+    }
+  ],
+  "notes": [
+    "Paths, probe executables and java_home are not compared.",
+    "Differences that no rule covers are unknown (rule builtin:no-matching-rule); only a failed rule makes a finding incompatible or potentially incompatible."
+  ],
+  "privacy": {
+    "redacted_values": 0,
+    "paths_compared": false
+  }
+}
