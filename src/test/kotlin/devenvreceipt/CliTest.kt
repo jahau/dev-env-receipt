@@ -74,6 +74,9 @@ class CliTest {
             listOf("snapshot", "--project", "does-not-exist"), listOf("snapshot", "--file", "../outside"),
             listOf("snapshot", "--format", "json", "--format", "markdown"), listOf("snapshot", "--no-probes=1"),
             listOf("diff", "one.json"), listOf("diff", "a", "b", "--format", "html"), listOf("probes", "x"), listOf("schema"), listOf("schema", "x"),
+            listOf("compat", "one.json"), listOf("compat", "a", "b", "--format", "html"), listOf("compat", "a", "b", "--fail-on", "changes"),
+            listOf("compat", "a", "b", "--fail-on-changes"), listOf("compat", "a", "b", "--rules", "x", "--rules", "y"),
+            listOf("compat", "examples/machine-a.json", "examples/machine-b.json", "--rules", "missing-rules.json"),
         )
         for (args in cases) {
             val r = runCli(args)
@@ -115,5 +118,7 @@ class CliTest {
         val snapshot = runCli(listOf("schema", "snapshot")).out
         assertEquals(Files.readString(repoRoot.resolve("schemas/snapshot-v1.schema.json")).replace("\r\n", "\n"), snapshot)
         assertTrue("\"title\": \"dev-env-receipt diff report\"" in runCli(listOf("schema", "diff")).out)
+        assertTrue("\"title\": \"dev-env-receipt compatibility report\"" in runCli(listOf("schema", "compat")).out)
+        assertTrue("\"title\": \"dev-env-receipt compatibility rules\"" in runCli(listOf("schema", "compat-rules")).out)
     }
 }

@@ -1,0 +1,17 @@
+{
+  "schema_version": "1.0",
+  "rules": [
+    { "id": "os-family", "section": "platform", "key": "os_family", "severity": "incompatible", "allowed": ["linux", "macos"], "description": "CI and developer machines run Linux or macOS." },
+    { "id": "arch-64-bit", "section": "platform", "key": "arch", "severity": "incompatible", "allowed": ["x86_64", "aarch64"], "description": "Native dependencies ship 64-bit binaries only." },
+    { "id": "same-arch", "section": "platform", "key": "arch", "severity": "potentially-incompatible", "match": "exact", "description": "Different architectures can produce different native build outputs." },
+    { "id": "java-lts", "section": "runtime", "key": "java_version", "severity": "incompatible", "versions": "17.x || 21.x" },
+    { "id": "java-same-major", "section": "runtime", "key": "java_version", "severity": "potentially-incompatible", "match": "major" },
+    { "id": "git-required", "section": "probe", "key": "git", "severity": "incompatible", "required": true, "versions": ">=2.30" },
+    { "id": "node-range", "section": "probe", "key": "node", "severity": "incompatible", "required": true, "versions": ">=20.11 <21", "description": "package.json engines: >=20.11 <21" },
+    { "id": "node-same-minor", "section": "probe", "key": "node", "severity": "potentially-incompatible", "match": "minor" },
+    { "id": "python-3.12", "section": "probe", "key": "python3", "severity": "potentially-incompatible", "versions": "3.12" },
+    { "id": "docker-recent", "section": "probe", "key": "docker", "severity": "potentially-incompatible", "versions": ">=24" },
+    { "id": "lockfile-required", "section": "file", "key": "package-lock.json", "severity": "incompatible", "required": true, "match": "exact" },
+    { "id": "build-script", "section": "file", "key": "build.gradle.kts", "severity": "potentially-incompatible", "match": "ignore-line-endings" }
+  ]
+}
