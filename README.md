@@ -11,6 +11,8 @@ without sharing screenshots of terminals or whole environment dumps.
 
 - `snapshot` writes a versioned JSON (or Markdown) manifest of this machine.
 - `diff` compares two manifests and lists what changed, as Markdown or JSON.
+- `compat` builds a compatibility report on top of `diff`: configurable rules classify each
+  difference as compatible, potentially incompatible, incompatible or unknown.
 
 It is built to be safe to run and reasonably safe to share:
 
@@ -56,8 +58,9 @@ it anywhere and put its `bin/` directory on `PATH`.
 ```text
 dev-env-receipt snapshot [options]          Capture this machine's environment manifest
 dev-env-receipt diff LEFT.json RIGHT.json   Compare two snapshots
+dev-env-receipt compat LEFT.json RIGHT.json Classify the differences with compatibility rules
 dev-env-receipt probes                      List the allowlisted version probes
-dev-env-receipt schema snapshot|diff        Print a JSON Schema
+dev-env-receipt schema NAME                 Print a JSON Schema (snapshot, diff, compat, compat-rules)
 dev-env-receipt --help | --version
 ```
 
@@ -78,11 +81,66 @@ dev-env-receipt --help | --version
 | `--format markdown\|json` | Default `markdown` |
 | `--fail-on-changes` | Exit 1 when the snapshots differ |
 
-Both commands accept `--output FILE`, which refuses to replace an existing file unless `--force`
+| `compat` option | Meaning |
+|---|---|
+| `--rules FILE` | Compatibility rules (JSON); without it every difference is `unknown` |
+| `--format markdown\|json` | Default `markdown` |
+| `--fail-on LEVEL` | Exit 1 when a finding is at least `LEVEL`: `incompatible`, `potentially-incompatible` or `unknown` |
+
+All three accept `--output FILE`, which refuses to replace an existing file unless `--force`
 is given, and writes through a temporary file and a rename.
 
-Exit codes: `0` success, `1` differences found with `--fail-on-changes`, `2` usage error or
-malformed snapshot, `3` I/O error.
+Exit codes: `0` success, `1` differences found with `--fail-on-changes` or findings at the
+`--fail-on` level, `2` usage error or malformed snapshot or rules file, `3` I/O error.
+
+### Compatibility report
+
+`diff` says *what* differs; `compat` says whether it matters, according to rules you write. It
+runs the same comparison as `diff` and classifies each difference with the rules in a JSON file:
+
+```json
+{
+  "schema_version": "1.0",
+  "rules": [
+    { "id": "os-supported", "section": "platform", "key": "os_family", "severity": "incompatible", "allowed": ["linux", "macos"] },
+    { "id": "node-20", "section": "probe", "key": "node", "severity": "incompatible", "required": true, "versions": "20.x" },
+    { "id": "python-same-minor", "section": "probe", "key": "python3", "severity": "potentially-incompatible", "match": "minor" },
+    { "id": "lockfile-identical", "section": "file", "key": "package-lock.json", "severity": "incompatible", "match": "exact" }
+  ]
+}
+```
+
+Rules cover OS family and version, architecture, Java runtime, tool versions (ranges such as
+`>=20.11 <21 || 22.x`, same major/minor version), required tools and required or identical
+project files (lock files, build files). A difference that no rule covers is `unknown`, never
+`incompatible`; every finding names its rule (or `builtin:no-matching-rule`) and its reasons.
+
+```console
+$ dev-env-receipt compat examples/machine-a.json examples/machine-b.json --rules examples/compat-rules.json
+...
+- Verdict: **incompatible**
+- Summary: 2 incompatible, 1 potentially incompatible, 10 unknown, 6 compatible
+
+| Classification | Section | Item | Change | Left | Right | Rule | Reasons |
+|---|---|---|---|---|---|---|---|
+| compatible | platform | os\_family | changed | linux | macos | os-supported | left 'linux' and right 'macos' are allowed values of os\_family |
+...
+| incompatible | probe | node | changed | 20.11.1 | 22.3.0 | node-20 | right: node 22.3.0 is outside the range 20.x |
+| potentially-incompatible | probe | python3 | changed | 3.12.3 | 3.13.0 | python-same-minor | left 3.12.3 and right 3.13.0 differ in the minor version |
+...
+```
+
+In CI, compare the runner with a committed reference receipt and fail on incompatibilities:
+
+```console
+dev-env-receipt snapshot --label ci --output ci.json
+dev-env-receipt compat env/reference.json ci.json --rules env/compat-rules.json --fail-on incompatible
+```
+
+The report redacts home directories, other absolute paths, URL credentials, e-mail addresses and
+secret-looking values from everything it prints. Rule reference, version-range syntax and CI
+examples: [docs/compatibility-rules.md](docs/compatibility-rules.md). Full outputs:
+[compat.md](examples/compat.md), [compat.json](examples/compat.json).
 
 ### Probes
 
@@ -161,10 +219,13 @@ dev-env-receipt diff receipt-alice.json receipt-bob.json
 
 ## JSON schemas and compatibility
 
-Snapshots validate against [schemas/snapshot-v1.schema.json](schemas/snapshot-v1.schema.json)
-and diff reports against [schemas/diff-v1.schema.json](schemas/diff-v1.schema.json); both are
-bundled (`dev-env-receipt schema snapshot`). `diff` reads any `1.x` snapshot, ignores unknown
-properties from newer 1.x writers and rejects other major versions. See
+Snapshots validate against [schemas/snapshot-v1.schema.json](schemas/snapshot-v1.schema.json),
+diff reports against [schemas/diff-v1.schema.json](schemas/diff-v1.schema.json), compatibility
+reports against [schemas/compat-v1.schema.json](schemas/compat-v1.schema.json) and rules files
+against [schemas/compat-rules-v1.schema.json](schemas/compat-rules-v1.schema.json); all are
+bundled (`dev-env-receipt schema NAME`). Each document has its own `schema_version` (all `1.0`
+today). `diff` and `compat` read any `1.x` snapshot, including those written by v0.1.0, ignore
+unknown properties from newer 1.x writers and reject other major versions. See
 [docs/schema-compatibility.md](docs/schema-compatibility.md).
 
 ## Limitations
@@ -175,7 +236,11 @@ properties from newer 1.x writers and rejects other major versions. See
   run in an empty temporary directory rather than in the project.
 - Docker reports the client version only; no daemon is contacted.
 - Hashes show *whether* a file differs, not *how*.
-- Path redaction covers what the tool records; OS version strings and labels are kept as given.
+- Path redaction covers what the tool records; OS version strings and labels are kept as given
+  in snapshots and `diff` output. `compat` reports redact by pattern, which cannot recognise a
+  user name used as a plain label (`alice-laptop`).
+- Compatibility rules target one item each; there are no wildcard rules, so every tool or file
+  that matters needs its own rule. Version comparisons use the leading numeric components only.
 
 ## Development
 

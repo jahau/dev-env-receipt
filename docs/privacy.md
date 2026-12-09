@@ -42,6 +42,28 @@ little as it can and labels what it collects. Still, **review a receipt before s
   from a version manager; the tool runs it like any other executable.)
 - No network access by the tool itself. Docker is asked for its client version only.
 
+## Compatibility reports (`compat`)
+
+A compatibility report contains what the diff shows (platform values, versions, file names and
+hash prefixes, labels) plus rule ids, rule descriptions and reasons. Paths (`java_home`, probe
+executables, project root) are never compared or printed, even for snapshots taken with
+`--include-paths`. Every string taken from a snapshot or rules file also passes through fixed
+redaction patterns before it is written:
+
+- home directories (`/home/NAME`, `/Users/NAME`, `C:\Users\NAME`, `~NAME`, `/root`) become
+  `<redacted:home>`, and other absolute and UNC paths `<redacted:path>`;
+- `user:password@` in URLs becomes `<redacted:credentials>@`, e-mail addresses `<redacted:email>`;
+- `NAME=value` or `NAME: value` pairs whose name contains `password`, `secret`, `token`, `api_key`,
+  `access_key`, `private_key`, `credential` or `auth`, bearer tokens, PEM private keys and
+  well-known token formats (GitHub, GitLab, Slack, AWS access key ids, npm) become
+  `<redacted:secret>`.
+
+The patterns do not depend on the machine running the tool, so reports stay deterministic.
+`privacy.redacted_values` counts the distinct values changed. Redaction is a second line of
+defence: it cannot recognise a user name used as a plain label (`alice-laptop`), so keep labels
+neutral. Rules files are read as untrusted input with the same size and encoding limits as
+snapshots, and unknown properties in them are rejected.
+
 ## Reading snapshots (`diff`)
 
 Snapshot files are treated as untrusted input: at most 5 MiB, strict UTF-8 and JSON (no comments,
