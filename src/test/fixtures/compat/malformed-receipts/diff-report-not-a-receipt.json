@@ -1,0 +1,147 @@
+{
+  "schema_version": "1.0",
+  "tool": {
+    "name": "dev-env-receipt",
+    "version": "0.1.0"
+  },
+  "left": {
+    "label": "machine-a",
+    "schema_version": "1.0",
+    "tool_version": "0.1.0"
+  },
+  "right": {
+    "label": "machine-b",
+    "schema_version": "1.0",
+    "tool_version": "0.1.0"
+  },
+  "summary": {
+    "added": 0,
+    "removed": 0,
+    "changed": 17,
+    "unchanged": 10
+  },
+  "changes": [
+    {
+      "section": "platform",
+      "key": "os_family",
+      "change": "changed",
+      "left": "linux",
+      "right": "macos"
+    },
+    {
+      "section": "platform",
+      "key": "os_name",
+      "change": "changed",
+      "left": "Linux",
+      "right": "Mac OS X"
+    },
+    {
+      "section": "platform",
+      "key": "os_version",
+      "change": "changed",
+      "left": "6.8.0-synthetic",
+      "right": "15.1"
+    },
+    {
+      "section": "platform",
+      "key": "arch",
+      "change": "changed",
+      "left": "x86_64",
+      "right": "aarch64"
+    },
+    {
+      "section": "runtime",
+      "key": "java_vendor",
+      "change": "changed",
+      "left": "Eclipse Adoptium",
+      "right": "Azul Systems, Inc."
+    },
+    {
+      "section": "runtime",
+      "key": "java_version",
+      "change": "changed",
+      "left": "21.0.5",
+      "right": "21.0.6"
+    },
+    {
+      "section": "probe",
+      "key": "docker",
+      "change": "changed",
+      "left": "timeout",
+      "right": "27.3.1"
+    },
+    {
+      "section": "probe",
+      "key": "go",
+      "change": "changed",
+      "left": "error",
+      "right": "1.23.4"
+    },
+    {
+      "section": "probe",
+      "key": "gradle",
+      "change": "changed",
+      "left": "not-found",
+      "right": "9.9.3"
+    },
+    {
+      "section": "probe",
+      "key": "java",
+      "change": "changed",
+      "left": "21.0.5",
+      "right": "21.0.6"
+    },
+    {
+      "section": "probe",
+      "key": "javac",
+      "change": "changed",
+      "left": "21.0.5",
+      "right": "21.0.6"
+    },
+    {
+      "section": "probe",
+      "key": "node",
+      "change": "changed",
+      "left": "20.11.1",
+      "right": "22.3.0"
+    },
+    {
+      "section": "probe",
+      "key": "npm",
+      "change": "changed",
+      "left": "10.2.4",
+      "right": "10.8.1"
+    },
+    {
+      "section": "probe",
+      "key": "python3",
+      "change": "changed",
+      "left": "3.12.3",
+      "right": "3.13.0"
+    },
+    {
+      "section": "file",
+      "key": ".nvmrc",
+      "change": "changed",
+      "left": "sha256:a5f676ab77b9",
+      "right": "sha256:8533c6636348"
+    },
+    {
+      "section": "file",
+      "key": "build.gradle.kts",
+      "change": "line-endings-only",
+      "left": "sha256:a5989a16ac36",
+      "right": "sha256:23afd3f30128"
+    },
+    {
+      "section": "file",
+      "key": "package-lock.json",
+      "change": "changed",
+      "left": "sha256:dee00f3d7418",
+      "right": "sha256:d13c516095f6"
+    }
+  ],
+  "notes": [
+    "Paths, probe executables and java_home are not compared."
+  ]
+}

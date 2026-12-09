@@ -99,6 +99,28 @@ class SchemaTest {
         assertEquals(emptyList(), validator("diff-v1.schema.json").validate(Json.parseToJsonElement(text)))
     }
 
+    @Test
+    fun `compatibility reports validate against the compat schema`() {
+        val v = validator("compat-v1.schema.json")
+        val dir = "src/test/fixtures/compat"
+        for (args in listOf(
+            listOf("compat", "examples/machine-a.json", "examples/machine-b.json", "--rules", "examples/compat-rules.json"),
+            listOf("compat", "examples/machine-a.json", "examples/machine-b.json"),
+            listOf("compat", "$dir/receipts/v0.1.0-machine-a.json", "$dir/receipts/sensitive-include-paths.json", "--rules", "$dir/rules/team.json"),
+            listOf("compat", "$dir/receipts/v0.1.0-machine-a.json", "$dir/receipts/v0.1.0-machine-a.json"),
+        )) {
+            assertEquals(emptyList(), v.validate(Json.parseToJsonElement(runCli(args + listOf("--format", "json")).out)), "args $args")
+        }
+    }
+
+    @Test
+    fun `rules files validate against the rules schema`() {
+        val v = validator("compat-rules-v1.schema.json")
+        for (file in listOf("examples/compat-rules.json", "src/test/fixtures/compat/rules/team.json")) {
+            assertEquals(emptyList(), v.validate(Json.parseToJsonElement(Files.readString(repoRoot.resolve(file)))), file)
+        }
+    }
+
     /**
      * Published 1.0 schemas are frozen: compatible additions bump the 1.x version constant and
      * these hashes together with docs/schema-compatibility.md; breaking changes need v2 files.
@@ -107,13 +129,25 @@ class SchemaTest {
     fun `published schemas are frozen`() {
         fun sha(name: String) = java.util.HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(schema(name).toByteArray()))
         assertEquals(
-            mapOf("snapshot" to (SNAPSHOT_SCHEMA_VERSION to SNAPSHOT_SHA), "diff" to (DIFF_SCHEMA_VERSION to DIFF_SHA)),
-            mapOf("snapshot" to (SNAPSHOT_SCHEMA_VERSION to sha("snapshot-v1.schema.json")), "diff" to (DIFF_SCHEMA_VERSION to sha("diff-v1.schema.json"))),
+            mapOf(
+                "snapshot" to (SNAPSHOT_SCHEMA_VERSION to SNAPSHOT_SHA),
+                "diff" to (DIFF_SCHEMA_VERSION to DIFF_SHA),
+                "compat" to (COMPAT_SCHEMA_VERSION to COMPAT_SHA),
+                "compat-rules" to (COMPAT_RULES_SCHEMA_VERSION to COMPAT_RULES_SHA),
+            ),
+            mapOf(
+                "snapshot" to (SNAPSHOT_SCHEMA_VERSION to sha("snapshot-v1.schema.json")),
+                "diff" to (DIFF_SCHEMA_VERSION to sha("diff-v1.schema.json")),
+                "compat" to (COMPAT_SCHEMA_VERSION to sha("compat-v1.schema.json")),
+                "compat-rules" to (COMPAT_RULES_SCHEMA_VERSION to sha("compat-rules-v1.schema.json")),
+            ),
         )
     }
 
     private companion object {
         const val SNAPSHOT_SHA = "76cf48438dc232b20c477dae47bb9192a8e7dd98af01bf566b6408060cc143dd"
         const val DIFF_SHA = "869d43f00fc62c6b5b628023a2179333539f1c761187ca7b6f3410950ca94774"
+        const val COMPAT_SHA = "00092c9c687bfb1a10f27109c790aa48fe15cfd1711eb08b39fe459578a47c13"
+        const val COMPAT_RULES_SHA = "6f0e8bd756767862bb59045441978ee2b44fb541234e11734bed846fd0d5dfd4"
     }
 }
