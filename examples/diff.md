@@ -1,7 +1,7 @@
 # Development environment diff
 
-- Left: machine-a (dev-env-receipt 0.1.0, schema 1.0)
-- Right: machine-b (dev-env-receipt 0.1.0, schema 1.0)
+- Left: machine-a (dev-env-receipt 0.2.0, schema 1.0)
+- Right: machine-b (dev-env-receipt 0.2.0, schema 1.0)
 - Summary: 17 changed, 0 added, 0 removed, 10 unchanged
 
 | Section | Item | Change | Left | Right |

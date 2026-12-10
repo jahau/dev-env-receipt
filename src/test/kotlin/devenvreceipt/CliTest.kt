@@ -12,7 +12,7 @@ class CliTest {
     fun `help, version and probe list`() {
         assertEquals(Cli.OK, runCli(listOf("--help")).code)
         assertTrue("Usage:" in runCli(listOf("--help")).out)
-        assertEquals("dev-env-receipt 0.1.0\n", runCli(listOf("--version")).out)
+        assertEquals("dev-env-receipt 0.2.0\n", runCli(listOf("--version")).out)
         val probes = runCli(listOf("probes")).out.lines().filter { it.isNotBlank() }
         assertEquals(Probes.ALL.map { it.id }, probes.map { it.substringBefore(' ') })
     }
