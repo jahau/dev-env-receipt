@@ -7,7 +7,7 @@ have their own schema versions; see [docs/schema-compatibility.md](docs/schema-c
 
 ## [Unreleased]
 
-## [0.2.0] - 2026-12-09
+## [0.2.0] - 2026-12-10
 
 ### Added
 
