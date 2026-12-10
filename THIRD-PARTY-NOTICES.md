@@ -6,7 +6,7 @@ The dev-env-receipt distribution (`distZip`, `distTar`, `installDist`) bundles t
 
 | Library | Version | Copyright |
 |---|---|---|
-| org.jetbrains.kotlin:kotlin-stdlib | 2.4.21 | JetBrains s.r.o. and Kotlin Programming Language contributors |
+| org.jetbrains.kotlin:kotlin-stdlib | 2.5.0 | JetBrains s.r.o. and Kotlin Programming Language contributors |
 | org.jetbrains.kotlinx:kotlinx-serialization-core-jvm | 1.13.0 | JetBrains s.r.o. and Kotlin Programming Language contributors |
 | org.jetbrains.kotlinx:kotlinx-serialization-json-jvm | 1.13.0 | JetBrains s.r.o. and Kotlin Programming Language contributors |
 | org.jetbrains:annotations | 13.0 | JetBrains s.r.o. |

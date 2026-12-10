@@ -7,6 +7,12 @@ have their own schema versions; see [docs/schema-compatibility.md](docs/schema-c
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-10
+
+### Changed
+
+- Kotlin 2.4.21 -> 2.5.0 (bundled kotlin-stdlib 2.5.0).
+
 ## [0.2.0] - 2026-12-10
 
 ### Added
@@ -50,6 +56,7 @@ have their own schema versions; see [docs/schema-compatibility.md](docs/schema-c
   schema validation and frozen schema hashes; a synthetic two-machine demo; CI on Linux, Windows
   and macOS with Java 17 and 21.
 
-[Unreleased]: https://github.com/jahau/dev-env-receipt/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/jahau/dev-env-receipt/compare/v0.2.1...HEAD
+[0.2.1]: https://github.com/jahau/dev-env-receipt/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/jahau/dev-env-receipt/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/jahau/dev-env-receipt/releases/tag/v0.1.0
