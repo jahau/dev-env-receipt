@@ -49,7 +49,7 @@ cd dev-env-receipt
 build/install/dev-env-receipt/bin/dev-env-receipt --version
 ```
 
-`./gradlew distZip` builds `build/distributions/dev-env-receipt-0.2.0.zip` (launcher scripts for
+`./gradlew distZip` builds `build/distributions/dev-env-receipt-0.2.1.zip` (launcher scripts for
 Unix and Windows, the jar, its runtime libraries, `LICENSE` and `THIRD-PARTY-NOTICES.md`). Unpack
 it anywhere and put its `bin/` directory on `PATH`.
 
@@ -186,8 +186,8 @@ a small demo project ([demo-project-a](examples/demo-project-a), [demo-project-b
 $ dev-env-receipt diff examples/machine-a.json examples/machine-b.json
 # Development environment diff
 
-- Left: machine-a (dev-env-receipt 0.2.0, schema 1.0)
-- Right: machine-b (dev-env-receipt 0.2.0, schema 1.0)
+- Left: machine-a (dev-env-receipt 0.2.1, schema 1.0)
+- Right: machine-b (dev-env-receipt 0.2.1, schema 1.0)
 - Summary: 17 changed, 0 added, 0 removed, 10 unchanged
 
 | Section | Item | Change | Left | Right |
