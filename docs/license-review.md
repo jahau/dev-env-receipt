@@ -1,13 +1,13 @@
 # Dependency and licence review
 
-Reviewed for v0.1.0 on 2026-11-28. dev-env-receipt is MIT-licensed. All dependency versions are
+Reviewed for v0.2.1 on 2026-12-10. dev-env-receipt is MIT-licensed. All dependency versions are
 locked in `gradle.lockfile`.
 
 ## Runtime (bundled in the distribution)
 
 | Library | Version | Licence |
 |---|---|---|
-| org.jetbrains.kotlin:kotlin-stdlib | 2.4.21 | Apache-2.0 |
+| org.jetbrains.kotlin:kotlin-stdlib | 2.5.0 | Apache-2.0 |
 | org.jetbrains:annotations | 13.0 | Apache-2.0 |
 | org.jetbrains.kotlinx:kotlinx-serialization-core-jvm | 1.13.0 | Apache-2.0 |
 | org.jetbrains.kotlinx:kotlinx-serialization-json-jvm | 1.13.0 | Apache-2.0 |
@@ -20,7 +20,7 @@ Apache-2.0 permits redistribution with attribution; the distribution includes
 
 | Library | Version | Licence |
 |---|---|---|
-| org.jetbrains.kotlin:kotlin-test, kotlin-test-junit5 | 2.4.21 | Apache-2.0 |
+| org.jetbrains.kotlin:kotlin-test, kotlin-test-junit5 | 2.5.0 | Apache-2.0 |
 | org.junit.jupiter:junit-jupiter-api, -engine; org.junit.platform:junit-platform-commons, -engine, -launcher | 5.10.1 / 1.10.1 | EPL-2.0 |
 | org.opentest4j:opentest4j | 1.3.0 | Apache-2.0 |
 | org.apiguardian:apiguardian-api | 1.1.2 | Apache-2.0 |
@@ -33,8 +33,8 @@ obligations on dev-env-receipt or its users.
 | Tool | Version | Licence |
 |---|---|---|
 | Gradle (wrapper, `gradle/wrapper/gradle-wrapper.jar`) | 9.9.3 | Apache-2.0 |
-| Kotlin Gradle plugin and compiler (`kotlin-compiler-embeddable` and related build-tools artefacts) | 2.4.21 | Apache-2.0 |
-| kotlinx-serialization compiler plugin | 2.4.21 | Apache-2.0 |
+| Kotlin Gradle plugin and compiler (`kotlin-compiler-embeddable` and related build-tools artefacts) | 2.5.0 | Apache-2.0 |
+| kotlinx-serialization compiler plugin | 2.5.0 | Apache-2.0 |
 
 The wrapper verifies the Gradle distribution against
 `distributionSha256Sum` in `gradle/wrapper/gradle-wrapper.properties`, and CI validates the
