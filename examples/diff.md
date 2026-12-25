@@ -22,7 +22,7 @@
 | probe | python3 | changed | 3.12.3 | 3.13.0 |
 | file | .nvmrc | changed | sha256:a5f676ab77b9 | sha256:8533c6636348 |
 | file | build.gradle.kts | line-endings-only | sha256:a5989a16ac36 | sha256:23afd3f30128 |
-| file | package-lock.json | changed | sha256:dee00f3d7418 | sha256:d13c516095f6 |
+| file | package-lock.json | changed | sha256:92b6650712ac | sha256:17960eca704b |
 
 ## Notes
 

@@ -137,8 +137,8 @@
       "section": "file",
       "key": "package-lock.json",
       "change": "changed",
-      "left": "sha256:dee00f3d7418",
-      "right": "sha256:d13c516095f6"
+      "left": "sha256:92b6650712ac",
+      "right": "sha256:17960eca704b"
     }
   ],
   "notes": [

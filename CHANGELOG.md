@@ -7,6 +7,10 @@ have their own schema versions; see [docs/schema-compatibility.md](docs/schema-c
 
 ## [Unreleased]
 
+### Security
+
+- The demo projects in `examples/` refer to patched versions of Vite (8.4.5 and 8.4.6).
+
 ## [0.2.1] - 2026-12-10
 
 ### Changed

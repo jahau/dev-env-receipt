@@ -37,8 +37,8 @@
 |---|---|---|---|
 | .nvmrc | present | 8 | `a5f676ab77b9e108` |
 | build.gradle.kts | present | 149 | `a5989a16ac36f5c1` |
-| package-lock.json | present | 123 | `dee00f3d7418f42a` |
-| package.json | present | 211 | `e63f47f9a6acbf83` |
+| package-lock.json | present | 122 | `92b6650712ac7638` |
+| package.json | present | 211 | `3c5cb0785ff5a3e6` |
 
 ## Privacy
 
