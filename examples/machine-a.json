@@ -159,17 +159,17 @@
       {
         "path": "package-lock.json",
         "status": "present",
-        "bytes": 123,
-        "sha256": "dee00f3d7418f42ad1323c542c16718738272c6d184ba597533ab251ea2685d7",
-        "sha256_lf": "dee00f3d7418f42ad1323c542c16718738272c6d184ba597533ab251ea2685d7",
+        "bytes": 122,
+        "sha256": "92b6650712ac7638017784f5feb6db028f9da1d18d2020ecc9269b36c7899601",
+        "sha256_lf": "92b6650712ac7638017784f5feb6db028f9da1d18d2020ecc9269b36c7899601",
         "reason": null
       },
       {
         "path": "package.json",
         "status": "present",
         "bytes": 211,
-        "sha256": "e63f47f9a6acbf8303a53ca8dc42bd9f66cfc8c0d4d2d446036ef98b8c4405b5",
-        "sha256_lf": "e63f47f9a6acbf8303a53ca8dc42bd9f66cfc8c0d4d2d446036ef98b8c4405b5",
+        "sha256": "3c5cb0785ff5a3e6df123bb8e2e70144a77d76d9477905e24330f6b1a912301b",
+        "sha256_lf": "3c5cb0785ff5a3e6df123bb8e2e70144a77d76d9477905e24330f6b1a912301b",
         "reason": null
       }
     ]
