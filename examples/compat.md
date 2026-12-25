@@ -26,7 +26,7 @@
 | potentially-incompatible | probe | python3 | changed | 3.12.3 | 3.13.0 | python-same-minor | left 3.12.3 and right 3.13.0 differ in the minor version |
 | unknown | file | .nvmrc | changed | sha256:a5f676ab77b9 | sha256:8533c6636348 | builtin:no-matching-rule | No rule covers file '.nvmrc'; a difference without a rule is not classified as compatible or incompatible. |
 | compatible | file | build.gradle.kts | line-endings-only | sha256:a5989a16ac36 | sha256:23afd3f30128 | build-script-same | build.gradle.kts has the same content apart from line endings on both sides |
-| incompatible | file | package-lock.json | changed | sha256:dee00f3d7418 | sha256:d13c516095f6 | lockfile-identical | package-lock.json differs in content between left and right |
+| incompatible | file | package-lock.json | changed | sha256:92b6650712ac | sha256:17960eca704b | lockfile-identical | package-lock.json differs in content between left and right |
 
 ## Rules
 

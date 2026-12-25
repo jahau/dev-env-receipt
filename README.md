@@ -200,7 +200,7 @@ $ dev-env-receipt diff examples/machine-a.json examples/machine-b.json
 ...
 | file | .nvmrc | changed | sha256:a5f676ab77b9 | sha256:8533c6636348 |
 | file | build.gradle.kts | line-endings-only | sha256:a5989a16ac36 | sha256:23afd3f30128 |
-| file | package-lock.json | changed | sha256:dee00f3d7418 | sha256:d13c516095f6 |
+| file | package-lock.json | changed | sha256:92b6650712ac | sha256:17960eca704b |
 ```
 
 Full outputs: [machine-a.json](examples/machine-a.json), [machine-b.json](examples/machine-b.json),
